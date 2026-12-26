@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-26",
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "device": "mps",
+  "runs": [
+    {
+      "name": "fp16",
+      "weight_error": 0.0,
+      "size_mb": 3422.753024,
+      "perplexity": 4.996690803944357,
+      "same_next_token_as_fp16": 1.0,
+      "task_accuracy": 0.6956521739130435,
+      "tokens_per_second": 11.238640381545263
+    },
+    {
+      "name": "int8",
+      "weight_error": 0.009425681477989115,
+      "size_mb": 1813.41824,
+      "perplexity": 5.0131650443745,
+      "same_next_token_as_fp16": 0.9558823704719543,
+      "task_accuracy": 0.6956521739130435,
+      "tokens_per_second": 2.71270121606107
+    },
+    {
+      "name": "int4, groups of 64",
+      "weight_error": 0.11041142303673994,
+      "size_mb": 1057.165568,
+      "perplexity": 5.9724304748694035,
+      "same_next_token_as_fp16": 0.8382353186607361,
+      "task_accuracy": 0.6956521739130435,
+      "tokens_per_second": 1.1653700680688581
+    },
+    {
+      "name": "int4, one scale per row",
+      "weight_error": 0.16953883045131252,
+      "size_mb": 1008.111872,
+      "perplexity": 10.369955442354106,
+      "same_next_token_as_fp16": 0.5735294222831726,
+      "task_accuracy": 0.4782608695652174,
+      "tokens_per_second": 1.1247540921413604
+    }
+  ]
+}

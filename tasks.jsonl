@@ -1,0 +1,23 @@
+{"category": "reasoning", "prompt": "A shop has 23 apples, sells 9 and receives 12. How many now? End your answer with the number.", "number": "26"}
+{"category": "reasoning", "prompt": "A train travels 60 km per hour. How many km in 150 minutes? End your answer with the number.", "number": "150"}
+{"category": "reasoning", "prompt": "What is 17 multiplied by 6? End your answer with the number.", "number": "102"}
+{"category": "reasoning", "prompt": "Ravi is 4 years older than Meena. Meena is 19. How old is Ravi? End your answer with the number.", "number": "23"}
+{"category": "reasoning", "prompt": "A box holds 8 pens. How many boxes are needed for 50 pens? End your answer with the number.", "number": "7"}
+{"category": "coding", "prompt": "What does this Python code print? Reply with only the output.\nprint(len([1,2,3]) * 2)", "contains": ["6"]}
+{"category": "coding", "prompt": "What does this Python code print? Reply with only the output.\nx = [3,1,2]; x.sort(); print(x[0])", "contains": ["1"]}
+{"category": "coding", "prompt": "What does this Python code print? Reply with only the output.\nprint('ab' * 3)", "contains": ["ababab"]}
+{"category": "coding", "prompt": "What does this Python code print? Reply with only the output.\nprint(sum(range(5)))", "contains": ["10"]}
+{"category": "coding", "prompt": "What does this Python code print? Reply with only the output.\nd={'a':1}; d['b']=2; print(len(d))", "contains": ["2"]}
+{"category": "instruction", "prompt": "Name the capital of France. Reply with one word only.", "contains": ["paris"], "max_words": 1}
+{"category": "instruction", "prompt": "List three fruits, one per line, nothing else.", "lines": 3}
+{"category": "instruction", "prompt": "Reply with the word HELLO in capital letters and nothing else.", "exact": "HELLO"}
+{"category": "instruction", "prompt": "Describe the sea in fewer than 10 words.", "max_words": 9}
+{"category": "instruction", "prompt": "Answer yes or no only: is 7 a prime number?", "contains": ["yes"], "max_words": 1}
+{"category": "summarization", "prompt": "Summarize in one short sentence: The library will close on Friday for repairs and reopen on Monday.", "contains": ["library", "friday"]}
+{"category": "summarization", "prompt": "Summarize in one short sentence: Priya moved to Pune in March to start a job as a nurse.", "contains": ["priya", "pune", "nurse"]}
+{"category": "summarization", "prompt": "Summarize in one short sentence: Heavy rain flooded the main road, so buses were diverted through the old town.", "contains": ["rain", "bus"]}
+{"category": "summarization", "prompt": "Summarize in one short sentence: The team released version two of the app, which adds offline mode.", "contains": ["offline"]}
+{"category": "editing", "prompt": "Rewrite this sentence, changing only 'Monday' to 'Tuesday': The weekly review meeting is on Monday at ten in the large room on the second floor.", "contains": ["tuesday"], "absent": ["monday"]}
+{"category": "editing", "prompt": "Rewrite this sentence, changing only 'blue' to 'green': Please paint the front door blue, keep the frame white and leave the windows as they are.", "contains": ["green"], "absent": ["blue"]}
+{"category": "editing", "prompt": "Rewrite this sentence, changing only 'Delhi' to 'Mumbai': Our office in Delhi handles all customer orders, returns and billing questions for the region.", "contains": ["mumbai"], "absent": ["delhi"]}
+{"category": "editing", "prompt": "Rewrite this sentence, changing only 'five' to 'eight': The recipe needs five tomatoes, two onions, a little salt and a spoon of oil for the sauce.", "contains": ["eight"], "absent": ["five"]}

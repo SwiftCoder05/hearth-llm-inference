@@ -1,0 +1,205 @@
+{
+  "date": "2026-12-26",
+  "machine": "Darwin arm64",
+  "tasks": 23,
+  "runs": [
+    {
+      "model": "Phi-3-mini-4k-instruct-Q2_K.gguf",
+      "speculative": false,
+      "size_gb": 1.416203264,
+      "memory_gb": 3.002761216,
+      "load_s": 1.9195307080008206,
+      "ttft_p50_s": 0.25532987500082527,
+      "ttft_p95_s": 0.44909466700119083,
+      "accuracy": 0.7391304347826086,
+      "tokens_per_second": 17.035450268642972,
+      "categories": {
+        "reasoning": {
+          "accuracy": 0.6,
+          "tokens_per_second": 19.075319652263136
+        },
+        "coding": {
+          "accuracy": 0.8,
+          "tokens_per_second": 8.431679500656836
+        },
+        "instruction": {
+          "accuracy": 0.8,
+          "tokens_per_second": 14.536257286733731
+        },
+        "summarization": {
+          "accuracy": 0.5,
+          "tokens_per_second": 15.1931981947096
+        },
+        "editing": {
+          "accuracy": 1.0,
+          "tokens_per_second": 14.514510001878413
+        }
+      }
+    },
+    {
+      "model": "Phi-3-mini-4k-instruct-Q2_K.gguf",
+      "speculative": true,
+      "size_gb": 1.416203264,
+      "memory_gb": 3.04144384,
+      "load_s": 0.7407526249990042,
+      "ttft_p50_s": 0.2586498330001632,
+      "ttft_p95_s": 0.5027951249994658,
+      "accuracy": 0.7391304347826086,
+      "tokens_per_second": 13.362418786764144,
+      "categories": {
+        "reasoning": {
+          "accuracy": 0.6,
+          "tokens_per_second": 13.102004878852988
+        },
+        "coding": {
+          "accuracy": 0.8,
+          "tokens_per_second": 6.164013426793017
+        },
+        "instruction": {
+          "accuracy": 0.8,
+          "tokens_per_second": 12.23033131971436
+        },
+        "summarization": {
+          "accuracy": 0.5,
+          "tokens_per_second": 13.257599095458733
+        },
+        "editing": {
+          "accuracy": 1.0,
+          "tokens_per_second": 21.13243700879612
+        }
+      }
+    },
+    {
+      "model": "Phi-3-mini-4k-instruct-q4.gguf",
+      "speculative": false,
+      "size_gb": 2.393231072,
+      "memory_gb": 3.941154816,
+      "load_s": 3.080466291999983,
+      "ttft_p50_s": 0.2877765419998468,
+      "ttft_p95_s": 0.5713720000003377,
+      "accuracy": 0.782608695652174,
+      "tokens_per_second": 12.933938211976296,
+      "categories": {
+        "reasoning": {
+          "accuracy": 0.8,
+          "tokens_per_second": 14.029796342910705
+        },
+        "coding": {
+          "accuracy": 0.8,
+          "tokens_per_second": 6.8190210536990365
+        },
+        "instruction": {
+          "accuracy": 0.8,
+          "tokens_per_second": 12.365143614616484
+        },
+        "summarization": {
+          "accuracy": 0.5,
+          "tokens_per_second": 12.843501848053744
+        },
+        "editing": {
+          "accuracy": 1.0,
+          "tokens_per_second": 11.89380228670127
+        }
+      }
+    },
+    {
+      "model": "Phi-3-mini-4k-instruct-q4.gguf",
+      "speculative": true,
+      "size_gb": 2.393231072,
+      "memory_gb": 3.996778496,
+      "load_s": 0.9806490420014597,
+      "ttft_p50_s": 0.29179225000007136,
+      "ttft_p95_s": 0.5602899579989753,
+      "accuracy": 0.782608695652174,
+      "tokens_per_second": 10.975693432255024,
+      "categories": {
+        "reasoning": {
+          "accuracy": 0.8,
+          "tokens_per_second": 10.241311908885796
+        },
+        "coding": {
+          "accuracy": 0.8,
+          "tokens_per_second": 6.138917789917901
+        },
+        "instruction": {
+          "accuracy": 0.8,
+          "tokens_per_second": 10.790267258882018
+        },
+        "summarization": {
+          "accuracy": 0.5,
+          "tokens_per_second": 10.110773546121061
+        },
+        "editing": {
+          "accuracy": 1.0,
+          "tokens_per_second": 19.081043685384962
+        }
+      }
+    },
+    {
+      "model": "tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf",
+      "speculative": false,
+      "size_gb": 0.668788096,
+      "memory_gb": 0.911474688,
+      "load_s": 1.131532542000059,
+      "ttft_p50_s": 0.08129949999965902,
+      "ttft_p95_s": 0.14217708300020604,
+      "accuracy": 0.4782608695652174,
+      "tokens_per_second": 49.680764836982064,
+      "categories": {
+        "reasoning": {
+          "accuracy": 0.0,
+          "tokens_per_second": 54.63346539836936
+        },
+        "coding": {
+          "accuracy": 0.2,
+          "tokens_per_second": 48.68870658087528
+        },
+        "instruction": {
+          "accuracy": 0.6,
+          "tokens_per_second": 48.90521801041499
+        },
+        "summarization": {
+          "accuracy": 1.0,
+          "tokens_per_second": 45.32136458183017
+        },
+        "editing": {
+          "accuracy": 0.75,
+          "tokens_per_second": 43.46122675189818
+        }
+      }
+    },
+    {
+      "model": "tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf",
+      "speculative": true,
+      "size_gb": 0.668788096,
+      "memory_gb": 0.944750592,
+      "load_s": 0.21621758399851387,
+      "ttft_p50_s": 0.08778933299981873,
+      "ttft_p95_s": 0.15770145900023635,
+      "accuracy": 0.4782608695652174,
+      "tokens_per_second": 36.8896217138843,
+      "categories": {
+        "reasoning": {
+          "accuracy": 0.0,
+          "tokens_per_second": 35.93357785575938
+        },
+        "coding": {
+          "accuracy": 0.2,
+          "tokens_per_second": 39.03804483010849
+        },
+        "instruction": {
+          "accuracy": 0.6,
+          "tokens_per_second": 31.536117466347466
+        },
+        "summarization": {
+          "accuracy": 1.0,
+          "tokens_per_second": 47.34995380124642
+        },
+        "editing": {
+          "accuracy": 0.75,
+          "tokens_per_second": 39.08682235541312
+        }
+      }
+    }
+  ]
+}

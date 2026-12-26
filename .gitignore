@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+.pytest_cache/
+models/
+*.gguf
+*.log
+.DS_Store

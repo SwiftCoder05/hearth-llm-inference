@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Hearth works</title>
+<link rel="stylesheet" href="/static/theme.css">
+<style>
+  h1 { font-size:40px; letter-spacing:-.03em; text-align:center; }
+  .flow { max-width:620px; margin:44px auto 0; }
+  .step { display:flex; gap:18px; align-items:flex-start; cursor:default; }
+  .num { flex:none; width:44px; height:44px; border-radius:50%; background:var(--user); display:grid; place-items:center; font-weight:700; }
+  .step h3 { font-size:17px; }
+  .link { width:2px; height:46px; margin-left:43px; background:var(--line); position:relative; }
+  .link::after { content:""; position:absolute; left:-4px; width:10px; height:10px; border-radius:50%; background:var(--accent2); box-shadow:0 0 14px var(--accent2); animation:travel 1.4s linear infinite; }
+  @keyframes travel { from { top:0; opacity:0; } 30%,70% { opacity:1; } to { top:36px; opacity:0; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>The journey of <span class="grad">one message</span></h1>
+  <p class="muted" style="text-align:center">What happens between pressing Enter and reading the answer.</p>
+  <div class="flow">
+    <div class="card step reveal"><div class="num">1</div><div><h3>Your message is sent</h3><p class="muted">The chat page sends it with the earlier turns of the conversation.</p></div></div>
+    <div class="link"></div>
+    <div class="card step reveal"><div class="num">2</div><div><h3>Cache check</h3><p class="muted">If the same question was asked with the same history and settings, the saved answer returns here.</p></div></div>
+    <div class="link"></div>
+    <div class="card step reveal"><div class="num">3</div><div><h3>Router</h3><p class="muted">Short factual first questions go to TinyLlama. Everything else goes to Phi-3.</p></div></div>
+    <div class="link"></div>
+    <div class="card step reveal"><div class="num">4</div><div><h3>Model queue</h3><p class="muted">One reply is generated at a time. Old turns are dropped if the chat is too long for the model.</p></div></div>
+    <div class="link"></div>
+    <div class="card step reveal"><div class="num">5</div><div><h3>Inference on llama.cpp</h3><p class="muted">The chosen 4-bit model generates the reply. With speculative decoding on, it guesses several tokens from text already seen and checks them in one pass.</p></div></div>
+    <div class="link"></div>
+    <div class="card step reveal"><div class="num">6</div><div><h3>Streamed back</h3><p class="muted">Words appear as they are produced, and the speed figures are recorded for the dashboard.</p></div></div>
+  </div>
+  <p style="text-align:center;margin-top:44px"><a class="btn primary" href="/chat">Try it now →</a></p>
+</main>
+<script src="/static/common.js"></script>
+</body>
+</html>

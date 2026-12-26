@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth Benchmarks</title>
+<link rel="stylesheet" href="/static/theme.css">
+<style>
+  h1 { font-size:34px; letter-spacing:-.03em; }
+  .card { margin-top:22px; overflow-x:auto; }
+  .card h3 { font-size:16px; margin-bottom:12px; }
+  .row { display:grid; grid-template-columns:minmax(160px,300px) 1fr 80px; gap:12px; align-items:center; font-size:13px; margin:8px 0; }
+  .track { height:10px; border-radius:9px; background:rgba(255,255,255,.07); }
+  .track i { display:block; height:100%; border-radius:9px; background:linear-gradient(90deg,var(--accent),var(--accent2)); animation:grow .9s ease-out; }
+  @keyframes grow { from { width:0; } }
+  table { width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; }
+  th, td { text-align:right; padding:8px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; }
+  code { background:var(--code); padding:2px 8px; border-radius:6px; }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Measured <span class="grad">benchmarks</span></h1>
+  <p class="muted" id="info">Loading…</p>
+  <div id="content"></div>
+</main>
+<script src="/static/common.js"></script>
+<script>
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; if (cls) n.className = cls; return n; };
+const label = r => r.model.replace('.gguf', '') + (r.speculative ? ' + speculative' : '');
+const pct = v => Math.round(v * 100) + '%';
+const card = title => { const c = el('div', undefined, 'card'); c.append(el('h3', title)); document.getElementById('content').append(c); return c; };
+function bars(title, runs, value, show) {
+  const box = card(title), max = Math.max(...runs.map(value));
+  for (const r of runs) {
+    const row = el('div', undefined, 'row'), track = el('div', undefined, 'track'), fill = el('i');
+    fill.style.width = (100 * value(r) / (max || 1)) + '%';
+    track.append(fill);
+    row.append(el('span', label(r)), track, el('b', show(value(r))));
+    box.append(row);
+  }
+}
+function table(title, head, rows) {
+  const t = el('table');
+  for (const [i, row] of [head, ...rows].entries()) {
+    const tr = el('tr');
+    row.forEach(v => tr.append(el(i ? 'td' : 'th', v)));
+    t.append(tr);
+  }
+  card(title).append(t);
+}
+fetch('/api/benchmarks').then(r => r.json()).then(data => {
+  const runs = data.runs;
+  if (!runs.length) { document.getElementById('info').textContent = 'No results yet. Stop the app and run: python bench.py'; return; }
+  document.getElementById('info').textContent = `Run on ${data.date} · ${data.machine} · ${data.tasks} test questions. A small test set: treat small accuracy gaps as noise.`;
+  bars('Accuracy', runs, r => r.accuracy, pct);
+  bars('Speed (tokens per second, including the wait for the first one)', runs, r => r.tokens_per_second, v => v.toFixed(1));
+  table('Details', ['Setup', 'File GB', 'Memory GB', 'Load s', 'First token p50 s', 'p95 s'],
+    runs.map(r => [label(r), r.size_gb.toFixed(2), r.memory_gb.toFixed(2), r.load_s.toFixed(1), r.ttft_p50_s.toFixed(2), r.ttft_p95_s.toFixed(2)]));
+  const cats = Object.keys(runs[0].categories);
+  table('Accuracy by task type', ['Setup', ...cats], runs.map(r => [label(r), ...cats.map(c => pct(r.categories[c].accuracy))]));
+  table('Tokens per second by task type', ['Setup', ...cats], runs.map(r => [label(r), ...cats.map(c => r.categories[c].tokens_per_second.toFixed(1))]));
+});
+fetch('/api/lab').then(r => r.json()).then(lab => {
+  const s = lab.speculative, q = lab.quantization;
+  if (s) table(`Speculative decoding with a draft model (${s.draft.split('/')[1]} drafts for ${s.target.split('/')[1]})`,
+    ['Setup', 'Tokens/sec', 'Speedup', 'Drafts accepted', 'Tokens per big-model pass', 'Same output as plain'],
+    [['plain decoding', s.plain_tokens_per_second.toFixed(1), '1.00×', '–', '1.00', '–'],
+     ...s.runs.map(r => [`k = ${r.k}`, r.tokens_per_second.toFixed(1), r.speedup.toFixed(2) + '×', pct(r.acceptance_rate),
+                         r.tokens_per_target_pass.toFixed(2), `${r.same_output_as_plain} of ${s.prompts.length}`])]);
+  if (q) table(`Quantization written from scratch (${q.model.split('/')[1]})`,
+    ['Weights', 'Size MB', 'Weight error', 'Perplexity (lower is better)', 'Same next token as fp16', 'Task accuracy', 'Tokens/sec'],
+    q.runs.map(r => [r.name, r.size_mb.toFixed(0), (100 * r.weight_error).toFixed(1) + '%', r.perplexity.toFixed(2),
+                     pct(r.same_next_token_as_fp16), pct(r.task_accuracy), r.tokens_per_second.toFixed(1)]));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-26",
+  "draft": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "target": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "device": "mps",
+  "prompts": [
+    "Explain what a hash table is.",
+    "Write a Python function that returns the factorial of a number.",
+    "Count from 1 to 30, separated by commas.",
+    "Rewrite this sentence, changing only Monday to Friday: The weekly review meeting is on Monday at ten in the large room.",
+    "What are three differences between TCP and UDP?",
+    "Tell me a short story about a robot learning to cook."
+  ],
+  "plain_tokens_per_second": 13.894314979731181,
+  "runs": [
+    {
+      "k": 2,
+      "tokens_per_second": 23.94914045162262,
+      "speedup": 1.723664713701918,
+      "acceptance_rate": 0.6836158192090396,
+      "tokens_per_target_pass": 2.3446327683615817,
+      "same_output_as_plain": 5,
+      "per_prompt_accept": [
+        0.5526315789473685,
+        0.8666666666666667,
+        1.0,
+        0.8333333333333334,
+        0.6111111111111112,
+        0.5
+      ]
+    },
+    {
+      "k": 4,
+      "tokens_per_second": 23.00292693538045,
+      "speedup": 1.6555639460410085,
+      "acceptance_rate": 0.5697674418604651,
+      "tokens_per_target_pass": 3.2170542635658914,
+      "same_output_as_plain": 5,
+      "per_prompt_accept": [
+        0.5192307692307693,
+        0.7380952380952381,
+        1.0,
+        0.8125,
+        0.4732142857142857,
+        0.35294117647058826
+      ]
+    },
+    {
+      "k": 6,
+      "tokens_per_second": 23.54976364602985,
+      "speedup": 1.6949208133242906,
+      "acceptance_rate": 0.47767857142857145,
+      "tokens_per_target_pass": 3.705357142857143,
+      "same_output_as_plain": 5,
+      "per_prompt_accept": [
+        0.41304347826086957,
+        0.6979166666666666,
+        1.0,
+        1.0,
+        0.3525641025641026,
+        0.2708333333333333
+      ]
+    }
+  ]
+}
