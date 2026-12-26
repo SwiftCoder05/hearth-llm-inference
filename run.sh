@@ -8,5 +8,5 @@ if [ ! -d .venv ]; then
   VIRTUAL_ENV=.venv uv pip install -r requirements.txt \
     --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/metal --index-strategy unsafe-best-match
 fi
-.venv/bin/python models.py
-exec .venv/bin/python app.py
+.venv/bin/python -m tools.download
+exec .venv/bin/python -m hearth.app

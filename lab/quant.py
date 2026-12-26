@@ -7,7 +7,7 @@ A weight matrix is stored as small integers plus one scale per group of values:
 INT4 packs two values into each byte. Only the weights are quantized; the maths
 still runs in 16-bit, so this saves memory but does not make inference faster.
 
-    python quant.py          (compares fp16, int8 and int4 on the target model)
+    python -m lab.quant          (compares fp16, int8 and int4 on the target model)
 """
 import json
 import math
@@ -18,7 +18,7 @@ from pathlib import Path
 import torch
 from torch import nn
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).parent.parent
 RESULTS = ROOT / "results" / "quantization.json"
 
 
@@ -107,16 +107,16 @@ def next_token_logits(model, ids, device):
 
 
 def evaluate(model, tokenizer, device, reference):
-    from bench import passed
-    from lab_models import encode
-    from specdec import CachedLM, generate_plain
+    from tools.bench import passed
+    from lab.loader import encode
+    from lab.specdec import CachedLM, generate_plain
 
     ids = tokenizer(TEXT)["input_ids"]
     logits = next_token_logits(model, ids, device)
     loss = nn.functional.cross_entropy(logits[:-1], torch.tensor(ids[1:]))
     lm = CachedLM(model, device)
     results, tokens, start = [], 0, time.perf_counter()
-    for line in (ROOT / "tasks.jsonl").read_text().splitlines():
+    for line in (ROOT / "data" / "tasks.jsonl").read_text().splitlines():
         task = json.loads(line)
         out = generate_plain(lm, encode(tokenizer, task["prompt"]), 48, eos=tokenizer.eos_token_id)
         tokens += len(out)
@@ -131,7 +131,7 @@ def evaluate(model, tokenizer, device, reference):
 
 
 def main():
-    from lab_models import TARGET, load
+    from lab.loader import TARGET, load
 
     device = "mps" if torch.backends.mps.is_available() else "cpu"
     runs, reference = [], None

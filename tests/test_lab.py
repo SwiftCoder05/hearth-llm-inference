@@ -2,8 +2,8 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from quant import QuantLinear, dequantize, model_bytes, pack4, quantize, unpack4
-from specdec import CachedLM, generate_plain, generate_speculative, to_probs, verify
+from lab.quant import QuantLinear, dequantize, model_bytes, pack4, quantize, unpack4
+from lab.specdec import CachedLM, generate_plain, generate_speculative, to_probs, verify
 
 
 class ToyLM:

@@ -52,7 +52,7 @@ function table(title, head, rows) {
 }
 fetch('/api/benchmarks').then(r => r.json()).then(data => {
   const runs = data.runs;
-  if (!runs.length) { document.getElementById('info').textContent = 'No results yet. Stop the app and run: python bench.py'; return; }
+  if (!runs.length) { document.getElementById('info').textContent = 'No results yet. Stop the app and run: python -m tools.bench'; return; }
   document.getElementById('info').textContent = `Run on ${data.date} · ${data.machine} · ${data.tasks} test questions. A small test set: treat small accuracy gaps as noise.`;
   bars('Accuracy', runs, r => r.accuracy, pct);
   bars('Speed (tokens per second, including the wait for the first one)', runs, r => r.tokens_per_second, v => v.toFixed(1));

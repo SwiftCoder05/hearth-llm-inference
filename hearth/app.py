@@ -14,11 +14,11 @@ from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-import models as files
-from router import route
+from hearth.router import route
+from tools import download as files
 
 STATIC = Path(__file__).parent / "static"
-RESULTS = Path(__file__).parent / "results" / "benchmark.json"
+RESULTS = Path(__file__).parent.parent / "results" / "benchmark.json"
 CACHE_SIZE = 200
 PAGES = {"/": "home.html", "/chat": "index.html", "/dashboard": "dashboard.html", "/how": "how.html", "/benchmarks": "benchmarks.html"}
 
@@ -42,7 +42,7 @@ def event(payload):
 
 
 def load_models():
-    from model import Model
+    from hearth.model import Model
 
     loaded = {"quality": Model(files.DIR / files.QUALITY)}
     if (files.DIR / files.FAST).exists():

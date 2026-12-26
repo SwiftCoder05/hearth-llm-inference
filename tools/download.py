@@ -3,7 +3,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-DIR = Path(__file__).parent / "models"
+DIR = Path(__file__).parent.parent / "models"
 HF = "https://huggingface.co/"
 
 QUALITY = "Phi-3-mini-4k-instruct-q4.gguf"
@@ -27,6 +27,6 @@ def download(name):
 
 
 if __name__ == "__main__":
-    # "python models.py" gets what the app needs; "--all" adds the comparison model
+    # "python -m tools.download" gets what the app needs; "--all" adds the comparison model
     for name in FILES if "--all" in sys.argv else [QUALITY, FAST]:
         download(name)

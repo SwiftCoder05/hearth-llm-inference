@@ -2,10 +2,10 @@ import json
 
 from fastapi.testclient import TestClient
 
-from app import create_app
-from bench import passed
-from model import fit_history
-from router import route
+from hearth.app import create_app
+from hearth.model import fit_history
+from hearth.router import route
+from tools.bench import passed
 
 
 class FakeModel:

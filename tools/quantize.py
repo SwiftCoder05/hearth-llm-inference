@@ -1,6 +1,6 @@
 """Make a smaller copy of a GGUF model.
 
-    python quantize.py models/source.gguf Q4_K_M
+    python -m tools.quantize models/source.gguf Q4_K_M
 
 Best from a 16-bit or Q8 source. Re-compressing an already small model works,
 but loses more quality than compressing from the original.
@@ -26,6 +26,6 @@ def quantize(source, kind):
 
 if __name__ == "__main__":
     if len(sys.argv) != 3 or sys.argv[2] not in TYPES:
-        raise SystemExit(f"usage: python quantize.py SOURCE.gguf {'|'.join(TYPES)}")
+        raise SystemExit(f"usage: python -m tools.quantize SOURCE.gguf {'|'.join(TYPES)}")
     out = quantize(sys.argv[1], sys.argv[2])
     print(f"{out}  ({out.stat().st_size / 1e9:.2f} GB)")

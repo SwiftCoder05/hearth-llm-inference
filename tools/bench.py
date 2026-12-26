@@ -1,6 +1,6 @@
 """Benchmark every model in models/, with and without speculative decoding.
 
-    python bench.py          (stop the app first, so memory and speed are fair)
+    python -m tools.bench          (stop the app first, so memory and speed are fair)
 
 Each setup runs in its own process so memory figures don't mix.
 Results go to results/benchmark.json and show on the Benchmarks page.
@@ -16,7 +16,7 @@ import time
 from datetime import date
 from pathlib import Path
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).parent.parent
 RESULTS = ROOT / "results" / "benchmark.json"
 
 
@@ -37,7 +37,7 @@ def passed(task, output):
 
 def run_one(path, speculative):
     import psutil
-    from model import Model
+    from hearth.model import Model
 
     process = psutil.Process()
     start = time.perf_counter()
@@ -46,7 +46,7 @@ def run_one(path, speculative):
     list(model.stream("Hi", [], 4, 0.0, threading.Event(), speculative))  # warm up
 
     rows = []
-    for line in (ROOT / "tasks.jsonl").read_text().splitlines():
+    for line in (ROOT / "data" / "tasks.jsonl").read_text().splitlines():
         task = json.loads(line)
         start = time.perf_counter()
         first, parts = None, []
@@ -80,12 +80,12 @@ def run_one(path, speculative):
 def main():
     files = sorted((ROOT / "models").glob("*.gguf"))
     if not files:
-        raise SystemExit("No models found. Run: python models.py --all")
+        raise SystemExit("No models found. Run: python -m tools.download --all")
     runs = []
     for path in files:
         for speculative in (False, True):
             print(f"{path.name}  speculative={speculative}", flush=True)
-            done = subprocess.run([sys.executable, __file__, "--one", str(path), str(int(speculative))],
+            done = subprocess.run([sys.executable, "-m", "tools.bench", "--one", str(path), str(int(speculative))],
                                   capture_output=True, text=True, cwd=ROOT)
             if done.returncode:
                 print(done.stderr[-800:])
@@ -94,7 +94,7 @@ def main():
             r = runs[-1]
             print(f"  accuracy {r['accuracy']:.0%}, {r['tokens_per_second']:.1f} tok/s, {r['memory_gb']:.2f} GB")
     RESULTS.parent.mkdir(exist_ok=True)
-    tasks = len((ROOT / "tasks.jsonl").read_text().splitlines())
+    tasks = len((ROOT / "data" / "tasks.jsonl").read_text().splitlines())
     RESULTS.write_text(json.dumps({"date": str(date.today()), "machine": f"{platform.system()} {platform.machine()}",
                                    "tasks": tasks, "runs": runs}, indent=2))
     print(f"Saved {RESULTS}")

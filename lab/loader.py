@@ -2,7 +2,7 @@
 import time
 from pathlib import Path
 
-DIR = Path(__file__).parent / "models" / "hf"
+DIR = Path(__file__).parent.parent / "models" / "hf"
 DRAFT = "HuggingFaceTB/SmolLM2-135M-Instruct"
 TARGET = "HuggingFaceTB/SmolLM2-1.7B-Instruct"
 

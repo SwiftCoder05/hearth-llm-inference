@@ -6,7 +6,7 @@ min(1, p(x)/q(x)), where p is the target and q the draft. At the first rejection
 sample from max(0, p - q) instead. The output then follows exactly the target's
 distribution: the draft changes the speed, not the result.
 
-    python specdec.py        (benchmarks plain vs speculative decoding)
+    python -m lab.specdec        (benchmarks plain vs speculative decoding)
 """
 import json
 import time
@@ -15,7 +15,7 @@ from pathlib import Path
 
 import torch
 
-RESULTS = Path(__file__).parent / "results" / "speculative.json"
+RESULTS = Path(__file__).parent.parent / "results" / "speculative.json"
 
 
 def to_probs(logits, temperature):
@@ -128,7 +128,7 @@ PROMPTS = [
 
 
 def main():
-    from lab_models import DRAFT, TARGET, encode, load
+    from lab.loader import DRAFT, TARGET, encode, load
 
     device = "mps" if torch.backends.mps.is_available() else "cpu"
     big, tokenizer = load(TARGET, device)
